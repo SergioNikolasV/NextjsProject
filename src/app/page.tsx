@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
     const newCount = count + 1;
     setCount(newCount);
     setMessage(`Haz presionado un boton Shadnc/ui ${newCount} veces.`);
+    setMessage2(``);
   };
 
   {/*Mensaje boton2*/}
@@ -26,6 +28,7 @@ export default function Home() {
     const newCount2 = count2 + 1;
     setCount2(newCount2);
     setMessage2(`Haz presionado un boton REACT ${newCount2} veces.`);
+    setMessage(``);
   };
 
   return (
@@ -52,26 +55,43 @@ export default function Home() {
           <button 
           onClick={handleClick2}
           className="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">
-            Haz clic aquí, 
+            Este boton es hecho con React y Tailwind, 
             Clicks: {count2}
           </button>
         </div>
 
-        {/*Mostrar mensaje si no esta vacio*/}
+        {/*Mostrar mensajes si no estan vacios*/}
         {message && (
           <p className="mt-4 text-center text-green-400 bg-green-900/50 p-4 rounded-lg">
             {message}
           </p>  
         )}
-
         {message2 && (
           <p className="mt-4 text-center text-green-400 bg-green-900/50 p-4 rounded-lg">
             {message2}
           </p>  
         )}
 
-      </main>
+        {/*Mostrar mensajes con Alert*/}
+        {message && (
+          <Alert>
+            <AlertTitle>¡Éxito!</AlertTitle>
+            <AlertDescription>
+              {message}
+            </AlertDescription>
+          </Alert>
+        )}
+        
+        {message2 && (
+          <Alert variant="destructive">
+            <AlertTitle>¡Alerta!</AlertTitle>
+            <AlertDescription>
+              {message2}
+            </AlertDescription>
+          </Alert>
+        )}
 
+      </main>
     </div>
   );
 }
